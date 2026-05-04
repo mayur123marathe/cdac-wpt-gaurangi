@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f9; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { margin-top: 0; color: #333; }
+        label { display: block; margin-top: 10px; font-weight: bold; font-size: 0.9em; }
+        input[type="text"], input[type="date"], input[type="tel"], input[type="email"], select {
+            width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;
+        }
+        .inline-group { margin-top: 10px; }
+        .inline-group label { display: inline; font-weight: normal; margin-right: 10px; }
+        button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; margin-top: 20px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Register</h2>
+        <form action="/register" method="POST">
+            <label>Name</label>
+            <input type="text" name="name" required>
+
+            <label>Date of Birth</label>
+            <input type="date" name="dob" required>
+
+            <label>Phone</label>
+            <input type="tel" name="phone" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Gender</label>
+            <div class="inline-group">
+                <input type="radio" name="gender" value="Male" id="m"> <label for="m">Male</label>
+                <input type="radio" name="gender" value="Female" id="f"> <label for="f">Female</label>
+            </div>
+
+            <label>Languages</label>
+            <div class="inline-group">
+                <input type="checkbox" name="languages" value="English" id="en"> <label for="en">English</label>
+                <input type="checkbox" name="languages" value="Spanish" id="es"> <label for="es">Spanish</label>
+            </div>
+
+            <label>State</label>
+            <select name="state" required>
+                <option value="">Choose State...</option>
+                <option value="NY">Maharashtra</option>
+                <option value="CA">Uttarakhand</option>
+                <option value="TX">Goa</option>
+            </select>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

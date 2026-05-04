@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        
+        var stds=[]
+        for(var i=0; i < 3; i++){
+            var n = prompt("Enter name")
+            var a = prompt("Enter age")
+            var temp = {
+                name : n,
+                age : a
+            }
+            stds.push(temp)
+        }
+
+        var htmlStr = "<table border=1><tr><td>Name</td><td>Age</td></tr>"
+        
+        for(var i =0 ; i < stds.length; i++){
+            htmlStr = htmlStr + `
+                            <tr>
+                                <td>${stds[i].name}</td>
+                                <td>${stds[i].age}</td>
+                            </tr>
+            `
+           
+        }
+        htmlStr += "</table>"
+        document.write(htmlStr)
+
+    </script>
+</head>
+
+<body>
+
+</body>
+
+</html>

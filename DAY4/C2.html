@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C2</title>
+    <script>
+        let str="abba"
+         document.write(`Checking for palindrome : ${str} <br>`)
+         let i=0; let j=str.length-1;
+         while(i<=j && str.charAt(i)==str.charAt(j)){
+          i++;j--;
+            }
+            if(j<=i){
+                  document.write("String is palindrome!")
+            }
+            else{
+            document.write("String is not palindrome!")
+            }
+            document.write(`Checking for palindrome via Built-in methods: ${str}<br>`);
+
+let reversed = str.split("").reverse().join("");
+
+if (str === reversed) {
+  document.write("String is palindrome!");
+} else {
+  document.write("String is not palindrome!");
+}
+         
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

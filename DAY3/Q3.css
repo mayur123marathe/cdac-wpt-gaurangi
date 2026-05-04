@@ -1,0 +1,52 @@
+.Header{
+    background-color: rgb(2, 35, 101);
+}
+
+.Headerspan1{
+    font-size: x-large;
+    text-decoration-color: azure;
+}
+.Headerspan2{
+    font-size: large;
+    text-decoration-color: white;
+    text-align: right;
+}
+.nav1{
+    color: white;
+    background-color: rgb(5, 129, 237);
+    
+}
+.navclass1{
+    background-color: rgb(5, 126, 238);
+    bottom: 20%;
+}
+.navclass2{
+    height :80%;
+    width:200px;
+    position:fixed;
+    left:0;
+    top:40;
+    background-color: rgb(11, 163, 245);
+    padding-top: 20px;
+
+}
+.nav2{
+   
+    padding :10px 10px ;
+    text-decoration :none;
+    font-size:18px;
+    color:whitesmoke;
+    display:block;
+}
+
+.para-box{
+    height: 70;
+    background-color: white;
+    text-decoration-color: black;
+    text-align: right;
+}
+.box1{
+    background-color: aliceblue;
+    box-sizing: 30;
+    border-radius: 20px;
+}

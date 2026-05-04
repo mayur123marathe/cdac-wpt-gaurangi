@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Addition (AJAX)</h2>
+    <input type="number" id="n1"> + <input type="number" id="n2">
+    <button onclick="calc('/add')">Calculate</button>
+    <h3 id="res"></h3>
+
+    <script>
+        async function calc(route) {
+            const data = { 
+                num1: document.getElementById('n1').value, 
+                num2: document.getElementById('n2').value 
+            };
+
+            const response = await fetch(route, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            const json = await response.json();
+            document.getElementById('res').innerText = "Result: " + json.result;
+        }
+    </script>
+</body>
+</html>

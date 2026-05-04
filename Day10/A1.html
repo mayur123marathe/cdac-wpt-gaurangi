@@ -1,0 +1,67 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>jQuery Effects Demo</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    #dropdown {
+      width: 200px;
+      padding: 10px;
+      background: #f0f0f0;
+      border: 1px solid #ccc;
+      display: none; /* initially hidden */
+    }
+    button {
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Dropdown Effects Demo</h2>
+  
+  <button id="showBtn">Show</button>
+  <button id="hideBtn">Hide</button>
+  <button id="toggleBtn">Toggle</button>
+  <button id="fadeInBtn">Fade In</button>
+  <button id="fadeOutBtn">Fade Out</button>
+  <button id="fadeToggleBtn">Fade Toggle</button>
+  <button id="slideToggleBtn">Slide Toggle</button>
+
+  <div id="dropdown">
+    <p>Trying Different buttons!</p>
+  </div>
+
+  <script>
+    $(document).ready(function(){
+   
+      $("#showBtn").click(function(){
+        $("#dropdown").show();
+      });
+      $("#hideBtn").click(function(){
+        $("#dropdown").hide();
+      });
+      $("#toggleBtn").click(function(){
+        $("#dropdown").toggle();
+      });
+      $("#fadeInBtn").click(function(){
+        $("#dropdown").fadeIn();
+      });
+      $("#fadeOutBtn").click(function(){
+        $("#dropdown").fadeOut();
+      });
+      $("#fadeToggleBtn").click(function(){
+        $("#dropdown").fadeToggle();
+      });
+      $("#slideToggleBtn").click(function(){
+        $("#dropdown").slideToggle();
+      });
+    });
+  </script>
+
+</body>
+</html>
+

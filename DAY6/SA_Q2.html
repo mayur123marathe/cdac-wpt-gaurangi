@@ -1,0 +1,33 @@
+//2.Write a code to accept name of Friends name from user and show in list using DOM
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA_Q2</title>
+      <script>
+        function addFriend() {
+            var friendName = document.getElementById("friendName").value;
+            if(friendName) {
+                var li = document.createElement("li");
+                li.textContent = friendName;
+                document.getElementById("friendList").appendChild(li);
+                document.getElementById("friendName").value = ""; // Clear input field
+            } else {
+                alert("Please enter a friend's name.");
+            }
+        }
+    </script>
+</head>
+<body>
+    <input type="text" id="friendName" placeholder="Enter friend's name">
+    <button onclick="addFriend()">Add Friend</button>
+
+    <ul id="friendList"></ul>
+
+  
+
+
+</body>
+</html>

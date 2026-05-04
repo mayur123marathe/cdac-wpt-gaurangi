@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        
+        var stds=[]
+        for(var i=0; i < 3; i++){
+            var m = prompt("Enter movie name")
+            var p = prompt("Enter price")
+            var s=prompt("Enter Seat")
+            var temp = {
+                name : m,
+                price : p,
+                seat:s
+            }
+            stds.push(temp)
+        }
+
+        var htmlStr = "<table border=1><tr><td>Movie Name</td><td>Price</td><td>Seats</td></tr>"
+        
+        for(var i =0 ; i < stds.length; i++){
+            htmlStr = htmlStr + `
+                            <tr>
+                                <td>${stds[i].name}</td>
+                                <td>${stds[i].price}</td>
+                                <td>${stds[i].seat}</td>
+                            </tr>
+            `
+           
+        }
+        htmlStr += "</table>"
+        document.write(htmlStr)
+
+    </script>
+</head>
+
+<body>
+
+</body>
+
+</html>

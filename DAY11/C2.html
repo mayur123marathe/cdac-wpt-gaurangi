@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Playlist</title>
+    <link href="https://jsdelivr.net" rel="stylesheet">
+    <style>
+        .video-card { cursor: pointer; transition: transform 0.2s; height: 100%; }
+        .video-card:hover { transform: scale(1.02); }
+        .thumb-container { position: relative; }
+        .play-overlay {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.6); border-radius: 50%;
+            padding: 15px; color: white; display: none;
+        }
+        .video-card:hover .play-overlay { display: block; }
+    </style>
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+    <h1 class="mb-4 text-center">Movie Playlist</h1>
+    <div id="playlist-container" class="row g-4"></div>
+</div>
+
+<!-- Single Shared Modal -->
+<div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-dark text-white">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="modalTitle">Video</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <video id="mainVideo" controls class="w-100">
+                    <source id="videoSource" src="" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://jsdelivr.net"></script>
+<script>
+    var mediaJSON = { "categories" : [ { "name" : "Movies", "videos" : [
+        { "title" : "Big Buck Bunny", "thumb" : "https://storage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg", "sources" : ["http://googleapis.com"] },
+        { "title" : "Elephant Dream", "thumb" : "https://storage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg", "sources" : ["http://googleapis.com"] },
+        { "title" : "For Bigger Blazes", "thumb" : "https://storage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerBlazes.jpg", "sources" : ["http://googleapis.com"] },
+        { "title" : "For Bigger Escape", "thumb" : "https://storage.googleapis.com/gtv-videos-bucket/sample/images/ForBiggerEscapes.jpg", "sources" : ["http://googleapis.com"] },
+        { "title" : "Sintel", "thumb" : "https://storage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg", "sources" : ["http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"] },
+        { "title" : "Tears of Steel", "thumb" : "https://storage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg", "sources" : ["http://googleapis.com"] }
+    ]}]};
+
+    const playlist = mediaJSON.categories[0].videos;
+    const container = document.getElementById('playlist-container');
+    const videoModal = new bootstrap.Modal(document.getElementById('videoModal'));
+    const videoPlayer = document.getElementById('mainVideo');
+
+    // Render Playlist
+    playlist.forEach((video, index) => {
+        container.innerHTML += `
+            <div class="col-md-4">
+                <div class="card video-card shadow-sm" onclick="openPlayer(${index})">
+                    <div class="thumb-container">
+                        <img src="${video.thumb}" class="card-img-top" alt="${video.title}">
+                        <div class="play-overlay">▶</div>
+                    </div>
+                    <div class="card-body">
+                        <h6 class="card-title mb-0">${video.title}</h6>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+
+    // JS function to open modal and change source
+    function openPlayer(index) {
+        const video = playlist[index];
+        document.getElementById('modalTitle').innerText = video.title;
+        videoPlayer.src = video.sources[0];
+        videoModal.show();
+        videoPlayer.play();
+    }
+
+    // Stop video when modal closes
+    document.getElementById('videoModal').addEventListener('hidden.bs.modal', () => {
+        videoPlayer.pause();
+        videoPlayer.src = "";
+    });
+</script>
+</body>
+</html>

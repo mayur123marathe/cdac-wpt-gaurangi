@@ -1,0 +1,56 @@
+//3.Create a web page and take 3 Movies details and show in table
+//Movies property : Movie Name,Price,Seat
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function addMovie() {
+            var movieName = document.getElementById("movieName").value;
+            var price = document.getElementById("price").value;
+            var seat = document.getElementById("seat").value;
+
+            if(movieName && price && seat) {
+                var table = document.getElementById("movieTable");
+                var row = table.insertRow();
+                row.insertCell(0).textContent = movieName;
+                row.insertCell(1).textContent = "$" + price;
+                row.insertCell(2).textContent = seat;
+
+                document.getElementById("movieName").value = "";
+                document.getElementById("price").value = "";
+                document.getElementById("seat").value = "";
+            } else {
+                alert("Please fill in all fields.");
+            }
+        }
+    </script>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <th>Movie Name</th>
+            <th>Price</th>
+            <th>Seat</th>
+        </tr>
+        <tr>
+            <td>Inception</td>
+            <td>$10</td>
+            <td>A1, A2, A3</td>
+        </tr>
+        <tr>
+            <td>The Dark Knight</td>
+            <td>$12</td>
+            <td>B1, B2, B3</td>
+        </tr>
+        <tr>
+            <td>Interstellar</td>
+            <td>$15</td>
+            <td>C1, C2, C3</td>
+        </tr>
+    </table>
+</body>
+</html>

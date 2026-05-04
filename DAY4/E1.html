@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remove Dupicate Words</title>
+    <script>
+
+        var str = prompt("Enter sentence ::");
+        console.log(str);
+
+        var strArray = str.split(" "); //convert string into array
+        console.log(strArray);
+
+        var unique = new Set(strArray);
+        console.log(unique);
+        
+        var output = Array.from(unique);
+        console.log(output);
+        var uniqueStr = output.join(" ");//Convert array into string
+        console.log(uniqueStr);
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

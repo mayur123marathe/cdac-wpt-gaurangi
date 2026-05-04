@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA_Q1</title>
+    <script>
+        function add() {
+            var num1 = document.getElementById("num1").value;
+            var num2 = document.getElementById("num2").value;
+            var result = parseInt(num1) + parseInt(num2);
+            console.log(result);
+        }
+
+        function sub() {
+            var num1 = document.getElementById("num1").value;
+            var num2 = document.getElementById("num2").value;
+            var result = parseInt(num1) - parseInt(num2);
+            console.log(result);
+        }
+
+        function mul() {
+            var num1 = document.getElementById("num1").value;
+            var num2 = document.getElementById("num2").value;
+            var result = parseInt(num1) * parseInt(num2);
+            console.log(result);
+        }
+
+        function divide() {
+            var num1 = document.getElementById("num1").value;
+            var num2 = document.getElementById("num2").value;
+            var result = parseInt(num1) / parseInt(num2);
+            console.log(result);
+        }
+
+        function mod() {
+            var num1 = document.getElementById("num1").value;
+            var num2 = document.getElementById("num2").value;
+            var result = parseInt(num1) % parseInt(num2);
+            console.log(result);
+        }
+
+    </script>
+</head>
+<body>
+    enter num 1 : <input id="num1" type ="number" placeholder="num 1"><br>
+    enter num 2: <input id="num2" type ="number" placeholder="num 2"><br>
+    
+    <button onclick="add()">add</button>
+    <button onclick="sub()">subtract</button>
+    <button onclick="mul()">multiply</button>
+    <button onclick="divide()">divide</button>
+    <button onclick="mod()">modulus</button>
+
+</body>
+</html>

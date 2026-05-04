@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+    <head>
+        <title>Q6</title>
+        <style>
+            body{
+                background-color: rgb(135, 206, 135);
+            }
+
+            #outer{
+                display: flex;
+                justify-content: center;
+                padding-top:22px;
+                
+            }
+
+            #inner{
+                background-color: white;
+                width: 300px;
+                height:230px;
+                padding: 50px;
+
+                display: flex;
+                justify-content: center;
+                flex-direction: column;
+                gap:20px;
+
+            }
+            
+            form{
+                padding: 50px;
+            }
+
+            textarea{
+                border: 0px;
+                padding-top:10px;
+                padding-left: 10px;
+                background: #e4e6ea;
+                width: 280px;
+
+
+            }
+            button{
+                border:0px;
+                color:aliceblue;
+                background-color: rgb(61, 177, 61);
+                padding:20px;
+                width: 290px;
+            }
+
+            p{
+                text-align: center;
+                color: green;
+            }
+
+            #not_regis{
+                color: gray;
+            }
+
+
+        </style>
+    </head>
+    <body>
+        <div id="main-div">
+            <div id=outer>
+                <div id="inner">
+                    <div><textarea type="text" placeholder="username"></textarea></div>
+                    <div><textarea type="password" placeholder="password"></textarea></div>
+                    <div><button type="submit" >LOGIN</button></div> 
+                    <p><span id="not_regis">Not registered? </span><span>Create an account</span></p>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
